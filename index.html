@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>إلهام السفر والسياحة</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Lalezar&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--sea:#0E3B43;--sea2:#14606b;--sky:#8FD3E8;--sun:#FFB02E;--sand:#FFF6E3;--ink:#12262B;--card:#fff;--line:#e8dcc0}
+*{box-sizing:border-box;margin:0}
+body{font-family:Tajawal,Tahoma,sans-serif;background:var(--sand);color:var(--ink);line-height:1.7;overflow-x:hidden}
+.blob{position:fixed;border-radius:50%;filter:blur(70px);opacity:.45;z-index:0;animation:drift 14s ease-in-out infinite alternate;pointer-events:none}
+.b1{width:340px;height:340px;background:var(--sky);top:-80px;left:-60px}
+.b2{width:300px;height:300px;background:var(--sun);bottom:-60px;right:-60px;animation-delay:-6s}
+@keyframes drift{to{transform:translate(60px,40px) scale(1.15)}}
+main{position:relative;z-index:1;max-width:1100px;margin:auto;padding:24px 16px 60px}
+header{background:var(--sea);color:#fff;border-radius:28px;padding:36px 28px;margin-bottom:26px;position:relative;overflow:hidden}
+header h1{font-family:Lalezar,Tajawal,sans-serif;font-weight:400;font-size:clamp(2rem,6vw,3.4rem);line-height:1.2}
+header p{color:#cfe9ee;max-width:46ch;margin-top:6px}
+.plane{position:absolute;top:22px;font-size:2rem;animation:fly 9s linear infinite}
+@keyframes fly{from{right:-60px;transform:rotate(-8deg)}to{right:105%;transform:rotate(-8deg) translateY(-30px)}}
+.board{display:inline-flex;gap:10px;align-items:center;margin-top:20px;background:#0a2a30;border:1px solid #1f5560;border-radius:14px;padding:10px 16px}
+.board small{color:var(--sky)}
+.flip{font-family:Lalezar,sans-serif;font-size:1.6rem;color:var(--sun);min-width:7ch;display:inline-block;animation:flipin .6s ease}
+@keyframes flipin{from{transform:rotateX(90deg);opacity:0}to{transform:none;opacity:1}}
+.tools{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:18px;align-items:center}
+.tools input{flex:1;min-width:200px;padding:12px 18px;border-radius:999px;border:2px solid var(--line);font:inherit;background:#fff}
+.tools input:focus,.chip:focus-visible,button:focus-visible,.card a:focus-visible{outline:3px solid var(--sea2);outline-offset:2px}
+.btn{background:var(--sun);color:var(--ink);border:0;border-radius:999px;padding:12px 22px;font:700 1rem Tajawal,sans-serif;cursor:pointer;transition:transform .2s}
+.btn:hover{transform:scale(1.06) rotate(-1deg)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:22px}
+.chip{border:2px solid var(--sea);background:transparent;color:var(--sea);border-radius:999px;padding:6px 16px;font:500 .95rem Tajawal,sans-serif;cursor:pointer;transition:.2s}
+.chip.on,.chip:hover{background:var(--sea);color:#fff}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:18px}
+.card{background:var(--card);border:2px solid var(--line);border-radius:20px;padding:18px;position:relative;display:flex;flex-direction:column;gap:6px;transition:transform .25s,box-shadow .25s,border-color .25s;animation:rise .5s both}
+@keyframes rise{from{opacity:0;transform:translateY(18px)}}
+.card:hover{transform:translateY(-6px) rotate(-.6deg);box-shadow:0 14px 0 -6px var(--sky);border-color:var(--sea2)}
+.card .ic{font-size:2rem}
+.card h3{font-size:1.15rem;color:var(--sea)}
+.card p{font-size:.92rem;color:#42585e;flex:1}
+.tag{font-size:.78rem;background:var(--sand);border-radius:8px;padding:1px 10px;align-self:flex-start}
+.card a.go{margin-top:6px;text-decoration:none;font-weight:700;color:var(--ink);background:var(--sky);padding:8px 14px;border-radius:12px;text-align:center;transition:background .2s}
+.card a.go:hover{background:var(--sun)}
+.fav{position:absolute;top:12px;left:12px;background:none;border:0;font-size:1.4rem;cursor:pointer;transition:transform .2s}
+.fav:hover{transform:scale(1.3)}
+.fav.on{animation:pop .4s}
+@keyframes pop{50%{transform:scale(1.6)}}
+.empty{grid-column:1/-1;text-align:center;padding:40px;color:#42585e}
+.ov{position:fixed;inset:0;background:rgba(10,42,48,.6);display:none;place-items:center;z-index:9;padding:16px}
+.ov.show{display:grid}
+.pop{background:#fff;border-radius:28px;max-width:440px;width:100%;padding:30px;text-align:center;animation:bounce .5s cubic-bezier(.3,1.6,.5,1)}
+@keyframes bounce{from{transform:scale(.5) translateY(40px);opacity:0}}
+.pop .big{font-size:3rem}
+.pop h2{font-family:Lalezar,sans-serif;font-weight:400;color:var(--sea);font-size:1.7rem}
+.pop .hash{color:var(--sea2);font-weight:700;margin:8px 0 18px;direction:rtl}
+.pop .row{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+.btn.alt{background:var(--sea);color:#fff}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="blob b1"></div><div class="blob b2"></div>
+<main>
+<header>
+  <span class="plane" aria-hidden="true">✈️</span>
+  <h1>إلهام السفر والسياحة</h1>
+  <p>كل مواقع التصاميم والصور والفيديوهات في مكان واحد، عشان تلقى فكرة بوست اليوم بسرعة.</p>
+  <div class="board" aria-live="off"><small>الوجهة الجاية:</small><span class="flip" id="flip">دبي</span></div>
+</header>
+
+<div class="tools">
+  <input id="q" type="search" placeholder="دوّر على موقع أو نوع محتوى..." aria-label="بحث">
+  <button class="btn" id="idea">🎲 فكرة بوست اليوم</button>
+</div>
+<div class="chips" id="chips"></div>
+<div class="grid" id="grid"></div>
+</main>
+
+<div class="ov" id="ov" role="dialog" aria-modal="true" aria-label="فكرة اليوم">
+  <div class="pop">
+    <div class="big" id="pi">🌴</div>
+    <h2 id="pt"></h2>
+    <p id="pd"></p>
+    <div class="hash" id="ph"></div>
+    <div class="row">
+      <button class="btn" id="again">فكرة تانية</button>
+      <button class="btn alt" id="copy">نسخ الهاشتاقات</button>
+      <button class="btn alt" id="close">إغلاق</button>
+    </div>
+  </div>
+</div>
+
+<script>
+const S=[
+// [icon, name, desc, category, url]
+["📌","Pinterest","أكبر مخزن أفكار بوستات وبوسترات سفر وألوان.","تصاميم","https://www.pinterest.com/search/pins/?q=travel%20social%20media%20post%20design"],
+["🎨","Behance","مشاريع مصممين محترفين لحملات وبوستات السياحة.","تصاميم","https://www.behance.net/search/projects?search=travel%20social%20media"],
+["🏀","Dribbble","لقطات تصميم حديثة وستايلات جديدة للسفر.","تصاميم","https://dribbble.com/search/travel-social-media-post"],
+["🧩","Canva","قوالب جاهزة للبوستات والستوري تعدّل عليها.","قوالب","https://www.canva.com/templates/?query=travel%20post"],
+["🅰️","Adobe Express","قوالب سفر سريعة مع حركة وتأثيرات.","قوالب","https://new.express.adobe.com/templates/search?q=travel"],
+["🟦","VistaCreate","قوالب بوستات وفيديوهات قصيرة للسياحة.","قوالب","https://create.vista.com/templates/?q=travel"],
+["🧱","Figma Community","ملفات تصميم مفتوحة تقدر تنسخها وتعدّل عليها.","قوالب","https://www.figma.com/community/search?resource_type=mixed&sort_by=relevancy&query=travel%20social%20media"],
+["🖼️","Freepik","فكتورز وPSD وموكابس لبوستات السفر.","تصاميم","https://www.freepik.com/search?format=search&query=travel%20social%20media"],
+["🌿","Vecteezy","رسومات فكتور وخلفيات سفر.","تصاميم","https://www.vecteezy.com/free-vector/travel-social-media"],
+["📷","Unsplash","صور سفر عالية الجودة مجانية.","صور","https://unsplash.com/s/photos/travel"],
+["📸","Pexels (صور)","صور سياحة ومعالم ومدن مجانية.","صور","https://www.pexels.com/search/travel/"],
+["🌅","Pixabay (صور)","صور وإلستريشن لوجهات حول العالم.","صور","https://pixabay.com/images/search/travel/"],
+["🎬","Pexels (فيديو)","فيديوهات سفر وطبيعة مجانية للريلز.","فيديوهات","https://www.pexels.com/search/videos/travel/"],
+["🎞️","Pixabay (فيديو)","مقاطع فيديو قصيرة للمدن والشواطئ.","فيديوهات","https://pixabay.com/videos/search/travel/"],
+["📹","Mixkit","فيديوهات وموسيقى مجانية جاهزة للمونتاج.","فيديوهات","https://mixkit.co/free-stock-video/travel/"],
+["🎥","Coverr","لقطات فيديو سينمائية للسفر والطيران.","فيديوهات","https://coverr.co/s?q=travel"],
+["📱","Instagram: #travelposter","شوف أحدث بوسترات وبوستات السفر المنشورة.","سوشيال","https://www.instagram.com/explore/tags/travelposter/"],
+["🎵","TikTok Discover","ترندات فيديوهات السفر والأفكار الرائجة.","سوشيال","https://www.tiktok.com/discover/travel"],
+["📈","TikTok Creative Center","أفضل الإعلانات والهاشتاقات الرائجة حسب الدولة.","سوشيال","https://ads.tiktok.com/business/creativecenter/inspiration/topads/pc/en"],
+["▶️","YouTube Shorts","ابحث عن أفكار ريلز وشورتس السياحة.","سوشيال","https://www.youtube.com/results?search_query=travel+reels+ideas&sp=EgIYAQ%253D%253D"],
+["📣","Meta Ad Library","شوف إعلانات شركات السفر الحقيقية وتصاميمها.","سوشيال","https://www.facebook.com/ads/library/"],
+["🔤","Google Fonts (عربي)","خطوط عربية مجانية للعناوين والبوستات.","أدوات","https://fonts.google.com/?subset=arabic"],
+["🎯","Coolors","طقم ألوان جاهز لكل حملة.","أدوات","https://coolors.co/palettes/trending"],
+["✂️","remove.bg","إزالة خلفية الصور في ثواني.","أدوات","https://www.remove.bg/"]
+];
+const cats=["الكل","⭐ المفضلة",...new Set(S.map(s=>s[3]))];
+const IDEAS=[
+["🏝️","وجهة الأسبوع","بوست واحد كبير لوجهة واحدة: صورة قوية، سعر الباقة، وتاريخ السفر.","#سفر #سياحة #وجهات_سياحية"],
+["🧳","نصيحة سفر في 30 ثانية","ريل قصير: ٣ أشياء لازم تشيلها في الشنطة قبل الرحلة.","#نصائح_سفر #ريلز #شنطة_السفر"],
+["📍","قبل وبعد","صورة المكان في الكتالوج جنب صورة العميل الحقيقي هناك.","#تجربة_عميل #سياحة #قبل_وبعد"],
+["🎁","عرض لفترة محدودة","بوست عد تنازلي لعرض حجز مع تاريخ نهاية واضح.","#عروض_سفر #حجز #خصم"],
+["🏨","جولة في الشقة المفروشة","فيديو بسيط يمشي في الغرف مع سعر الليلة.","#شقق_مفروشة #إقامة #جولة"],
+["🗺️","خريطة الرحلة","ستوري بخريطة ومحطات الرحلة خطوة خطوة، والمتابع يصوّت على الوجهة.","#خطة_رحلة #تصويت #سفر"],
+["💬","رأي عميل","بوست اقتباس من عميل سافر معاكم مع صورة من رحلته.","#آراء_العملاء #ثقة #سياحة"]
+];
+const $=id=>document.getElementById(id);
+let cat="الكل",favs=[];
+try{favs=JSON.parse(localStorage.getItem("fav")||"[]")}catch(e){}
+function saveFav(){try{localStorage.setItem("fav",JSON.stringify(favs))}catch(e){}}
+function draw(){
+  const q=$("q").value.trim().toLowerCase(),g=$("grid");
+  const list=S.filter(s=>(cat==="الكل"||(cat==="⭐ المفضلة"?favs.includes(s[1]):s[3]===cat))&&(s[1]+s[2]+s[3]).toLowerCase().includes(q));
+  g.innerHTML="";
+  if(!list.length){g.innerHTML='<div class="empty">ما في نتائج. جرّب كلمة تانية أو اختار تصنيف مختلف.</div>';return}
+  list.forEach((s,i)=>{
+    const c=document.createElement("div");c.className="card";c.style.animationDelay=Math.min(i*40,400)+"ms";
+    const on=favs.includes(s[1]);
+    c.innerHTML=`<button class="fav${on?" on":""}" aria-label="مفضلة">${on?"❤️":"🤍"}</button><div class="ic">${s[0]}</div><h3>${s[1]}</h3><span class="tag">${s[3]}</span><p>${s[2]}</p><a class="go" href="${s[4]}" target="_blank" rel="noopener noreferrer">افتح الموقع</a>`;
+    c.querySelector(".fav").onclick=()=>{favs=on?favs.filter(x=>x!==s[1]):[...favs,s[1]];saveFav();draw()};
+    g.appendChild(c);
+  });
+}
+function chips(){
+  const w=$("chips");w.innerHTML="";
+  cats.forEach(c=>{const b=document.createElement("button");b.className="chip"+(c===cat?" on":"");b.textContent=c;b.onclick=()=>{cat=c;chips();draw()};w.appendChild(b)});
+}
+let cur=null;
+function showIdea(i){
+  cur=IDEAS[i];$("pi").textContent=cur[0];$("pt").textContent=cur[1];$("pd").textContent=cur[2];$("ph").textContent=cur[3];
+  const p=document.querySelector(".pop");p.style.animation="none";p.offsetWidth;p.style.animation="";
+  $("ov").classList.add("show");
+}
+let last=-1;
+$("idea").onclick=()=>showIdea(last=new Date().getDay());
+$("again").onclick=()=>{let n;do{n=Math.floor(Math.random()*IDEAS.length)}while(n===last);showIdea(last=n)};
+$("close").onclick=()=>$("ov").classList.remove("show");
+$("ov").onclick=e=>{if(e.target===$("ov"))$("ov").classList.remove("show")};
+document.addEventListener("keydown",e=>{if(e.key==="Escape")$("ov").classList.remove("show")});
+$("copy").onclick=()=>{navigator.clipboard&&navigator.clipboard.writeText(cur[3]).then(()=>{$("copy").textContent="تم النسخ ✓";setTimeout(()=>$("copy").textContent="نسخ الهاشتاقات",1500)})};
+$("q").oninput=draw;
+const places=["دبي","إسطنبول","القاهرة","جدة","المالديف","باريس","الرياض","طوكيو","بالي","لندن"];
+let pi=0;setInterval(()=>{pi=(pi+1)%places.length;const f=$("flip");f.textContent=places[pi];f.style.animation="none";f.offsetWidth;f.style.animation=""},2600);
+chips();draw();
+// فكرة اليوم تظهر مرة واحدة كل يوم
+try{const d=new Date().toDateString();if(localStorage.getItem("seen")!==d){localStorage.setItem("seen",d);setTimeout(()=>showIdea(last=new Date().getDay()),900)}}catch(e){}
+</script>
+</body>
+</html>
